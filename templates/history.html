@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %}
+History
+{% endblock %}
+
+{% block main %}
+<h1 style="margin: 40px auto; font-weight: bold;">Transactions</h1>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">Symbol</th>
+      <th scope="col">Buy/Sell</th>
+      <th scope="col">Price</th>
+      <th scope="col">Shares</th>
+      <th scope="col">Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for trade in transactions %}
+    <tr>
+      <th scope="row">{{ trade.symbol }}</th>
+      <td>{{ trade.type }}</td>
+      <td>{{ trade.price | usd}}</td>
+      <td>{{ trade.shares }}</td>
+      <td>{{ trade.time }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Quote
+{% endblock %}
+
+{% block main %}
+    <h2 style="margin:40px auto; font-weight: bold;">Quote</h2>
+    <form action="/quote" method="post">
+        <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="symbol" placeholder="Stock Symbol"
+            type="text" required>
+        <div style="margin: 40px auto;">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+    </form>
+
+    {% if invalid %}
+        <div class="alert alert-danger" role="alert" style="margin:40px auto;">
+            {{ invalid }}
+        </div>
+    {% endif %}
+
+    {% if symbol_response %}
+    <div style="margin: 40px auto;">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Symbol</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ symbol_response.name }}</td>
+                    <td>{{ symbol_response.price | usd }}</td>
+                    <td>{{ symbol_response.symbol }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+{% endblock %}

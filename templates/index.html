@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block title %}
+CS50 Finance
+{% endblock %}
+
+{% block main %}
+<div style="margin:40px auto; font-weight: bold;">
+    <h1 style="margin:20px auto;">HI {{ username }}</h1>
+    <h1 style="margin:20px auto;">CASH: {{ cash | usd }}</h1>
+</div>
+<div>
+    <h2 style="margin:40px auto; font-weight: bold;">STOCKS</h2>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th scope="col">Symbol</th>
+                <th scope="col">Name</th>
+                <th scope="col">Shares</th>
+                <th scope="col">Current Price</th>
+                <th scope="col">Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stocks in holdings %}
+            <tr>
+                <th scope="row">{{ stocks["symbol"] }}</th>
+                <td>{{ stocks["name"] }}</td>
+                <td>{{ stocks["shares"] }}</td>
+                <td>{{ stocks["price"] | usd }}</td>
+                <td>{{ stocks["value"] | usd }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <th scope="row"></th>
+                <td></td>
+                <td>0</td>
+                <td>{{ 0.00 | usd }}</td>
+                <td>{{ 0.00 | usd }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div style="margin:40px auto; font-weight: bold;">
+        <h2>Total Value: {{ total_value | usd }}</h2>
+    </div>
+</div>
+{% endblock %}

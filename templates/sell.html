@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Sell
+{% endblock %}
+
+{% block main %}
+<div style="margin: 40px auto;">
+    <h1 style="font-weight: 700;">HI {{ user_data["username"] }}</h1>
+    <h1 style="font-weight: 500;">SELECT STOCKS</h1>
+</div>
+<div style="margin: 40px auto;">
+    <form action="/sell" method="post">
+        <select class="form-select" aria-label="Default select example" id="stock-select" name="symbol" required>
+            <option value="" selected disabled>Stocks</option>
+
+            {% for stock in holdings %}
+            <option value="{{ stock['symbol'] }}">{{ stock["symbol"] }}</option>
+            {% endfor %}
+
+        </select>
+        <div style="margin: 40px auto;">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="shares"
+                placeholder="Shares Count" type="number" pattern="\d*" required>
+        </div>
+        <button style="margin: 40px auto;" class="btn btn-primary" type="submit">Sell</button>
+    </form>
+
+    {% for stock in holdings %}
+    <fieldset style="display: none; margin: 40px auto;" class="stock-info" id="{{ stock['symbol'] }}">
+        <legend>
+            <h1 style="font-weight: bold;">STOCK INFO</h1>
+        </legend>
+        <p><span style="font-weight: bold;">Company Name</span>: {{ stock["name"] }}</p>
+        <p><span style="font-weight: bold;">Your Shares</span>: {{ stock["shares"] }}</p>
+        <p><span style="font-weight: bold;">Price</span>: {{ stock["price"] | usd }}</p>
+    </fieldset>
+    {% endfor %}
+
+</div>
+<script>
+    const select = document.getElementById("stock-select");
+
+    select.addEventListener("change", function() {
+        const symbol = this.value;
+
+        const stock_info = document.getElementsByClassName("stock-info");
+
+        for (let i = 0; i < stock_info.length; i++) {
+            stock_info[i].style.display = "none";
+        }
+
+        const field = document.getElementById(symbol);
+
+        if (field) {
+            field.style.display = "block";
+        }
+
+    });
+</script>
+{% endblock %}
